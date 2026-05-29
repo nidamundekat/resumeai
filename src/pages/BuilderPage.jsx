@@ -57,8 +57,8 @@ export default function BuilderPage() {
       <Navbar />
 
       {/* Top bar (below navbar) */}
-      <div className="flex-shrink-0 mt-16 px-4 py-2 bg-white dark:bg-dark-800
-        border-b border-gray-200 dark:border-dark-600 flex items-center justify-between gap-4">
+       <div className="flex-shrink-0 mt-16 px-4 py-2 bg-white dark:bg-dark-800
+  border-b border-gray-200 dark:border-dark-600 flex flex-wrap items-center justify-between gap-2">
         {/* Template switcher */}
         <div className="flex items-center gap-2">
           <FiLayout className="text-gray-400 text-sm" />
