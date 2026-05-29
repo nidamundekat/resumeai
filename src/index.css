@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --theme-primary: #0ea5e9;
+    --theme-accent: #d946ef;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    @apply bg-white text-gray-900 dark:bg-dark-900 dark:text-gray-100;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white
+    bg-gradient-to-r from-primary-500 to-primary-600
+    hover:from-primary-600 hover:to-primary-700
+    shadow-lg hover:shadow-glow
+    transition-all duration-300 transform hover:-translate-y-0.5
+    focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold
+    bg-white/10 dark:bg-white/5 backdrop-blur-sm
+    border border-white/20 dark:border-white/10
+    hover:bg-white/20 dark:hover:bg-white/10
+    transition-all duration-300 transform hover:-translate-y-0.5
+    focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium
+    text-gray-600 dark:text-gray-400
+    hover:bg-gray-100 dark:hover:bg-dark-600
+    transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-white dark:bg-dark-700 rounded-2xl shadow-sm
+    border border-gray-100 dark:border-dark-500
+    transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-lg hover:-translate-y-1;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl
+    bg-gray-50 dark:bg-dark-600
+    border border-gray-200 dark:border-dark-400
+    text-gray-900 dark:text-gray-100
+    placeholder-gray-400 dark:placeholder-gray-500
+    focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+    transition-all duration-200 text-sm;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5;
+  }
+
+  .section-title {
+    @apply text-xl font-bold text-gray-900 dark:text-white mb-4;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium
+    bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300
+    border border-primary-100 dark:border-primary-800/50;
+  }
+
+  .glass {
+    @apply bg-white/10 dark:bg-dark-700/50 backdrop-blur-md
+    border border-white/20 dark:border-white/10;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-500 to-accent-500 bg-clip-text text-transparent;
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-dark-800;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-dark-500 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400 dark:bg-dark-400;
+}
+
+/* Toast animations */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(100%); }
+}
+.toast-in { animation: toastIn 0.3s ease-out forwards; }
+.toast-out { animation: toastOut 0.3s ease-in forwards; }
+
+/* Resume print styles */
+@media print {
+  body { background: white !important; }
+  .no-print { display: none !important; }
+  .resume-preview {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+/* Theme color overrides */
+.theme-emerald { --theme-primary: #10b981; }
+.theme-violet { --theme-primary: #8b5cf6; }
+.theme-rose { --theme-primary: #f43f5e; }
+.theme-amber { --theme-primary: #f59e0b; }
+.theme-sky { --theme-primary: #0ea5e9; }
